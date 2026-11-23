@@ -1,4 +1,6 @@
 * text=auto
+# Unity writes this settings file with LF; keep the checkout LF so a batch open leaves the tree clean.
+ProjectSettings/ProjectAuditorSettings.asset text eol=lf
 *.sh text eol=lf
 *.bat text eol=crlf
 *.png binary

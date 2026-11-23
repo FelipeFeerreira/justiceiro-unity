@@ -26,6 +26,7 @@ certs/
 .vs/
 .vscode/
 .idea/
+.vsconfig
 .tools/
 playwright-report/
 test-results/
