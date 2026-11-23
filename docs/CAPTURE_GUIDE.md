@@ -1,8 +1,8 @@
 # Capture guide — screenshots and GIF
 
-This repository has no image yet, and that is the single biggest gap in how it
-reads as a portfolio piece. A reviewer spends seconds here; one good frame does
-more than three paragraphs.
+This repository has three frames from the built player in `docs/media/`: the
+arena, the main menu and the settings screen. What is still missing for a
+portfolio piece is motion: a short recorded run.
 
 ## Setup
 
