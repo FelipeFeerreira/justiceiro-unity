@@ -71,8 +71,23 @@ release-readiness claims are made.
 ## What I would do next
 
 - Record a short arena run showing movement, procedural generation and the synthesized audio.
-- Profile the procedural generation pass on a mid-range GPU and publish the numbers.
-- Add a settings screen for sensitivity and audio.
+- Add a settings screen for sensitivity and audio. (Done: `A` in the menu opens it; the
+  mouse sensitivity and the master volume are saved in `PlayerPrefs`.)
+
+## Measured: procedural generation pass
+
+`Justiceiro > Perfil da Geracao` (and `-executeMethod Justiceiro.EditorTools.PerfilGeracao.Perfil`
+in batch) rebuilds the whole level from code twice and logs the time and the scene size.
+Machine: Windows 11, Unity 6000.6.0f1, CPU pass only — no GPU or frame-time number was
+measured, so no release-readiness claim follows from this table.
+
+| Pass | Generation time | GameObjects | Meshes | Triangles | Renderers | Colliders |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1st (cold material/mesh cache) | 8,472 ms | 490 | 363 | 23,528 | 363 | 174 |
+| 2nd (warm) | 794 ms | 490 | 363 | 23,528 | 363 | 174 |
+
+Log: `D:/Build/logs/justiceiro-perfil-2026-11-23-0535.log`. The pass writes the scene, so a
+profile run dirties `Assets/Cenas/Favela.unity`; revert it if you only wanted the numbers.
 
 ## License
 
