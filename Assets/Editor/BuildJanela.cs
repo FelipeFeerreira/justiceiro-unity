@@ -9,7 +9,7 @@ namespace Justiceiro.EditorTools
     /// </summary>
     public static class BuildJanela
     {
-        const string Saida = "D:/Build/justiceiro-fase-2026-11-22/Justiceiro.exe";
+        const string Saida = "D:/Build/justiceiro-menu-2026-11-23/Justiceiro.exe";
 
         static readonly string[] Cenas =
         {

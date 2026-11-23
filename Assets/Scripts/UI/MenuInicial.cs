@@ -69,10 +69,12 @@ namespace Justiceiro
             var dica = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(H * 0.026f), fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
 
             var old = GUI.color;
+            float tituloY = H * 0.22f;
+            float tituloAltura = titulo.fontSize * 1.2f;
             GUI.color = vermelho;
-            GUI.Label(new Rect(0, H * 0.26f + 4, W, titulo.fontSize + 8), "JUSTICEIRO", titulo);
+            GUI.Label(new Rect(0, tituloY, W, tituloAltura), "JUSTICEIRO", titulo);
             GUI.color = Color.white;
-            GUI.Label(new Rect(0, H * 0.32f, W, H * 0.04f), "O P A Ç Ã O   M O R R O   D A   M A N G U E I R A", sub);
+            GUI.Label(new Rect(0, tituloY + tituloAltura + H * 0.02f, W, H * 0.04f), "O P A Ç Ã O   M O R R O   D A   M A N G U E I R A", sub);
             GUI.color = new Color(1f, 0.85f, 0.45f);
             GUI.Label(new Rect(0, H * 0.40f, W, dica.fontSize + 6), "—  CORPO MILITAR DO ESTADO DO RIO DE JANEIRO (BOPE)  —", corpo);
             GUI.color = old;
@@ -92,7 +94,7 @@ namespace Justiceiro
 
             float pulso = 0.55f + Mathf.PingPong(Time.time * 1.8f, 0.45f);
             GUI.color = new Color(1f, 0.9f, 0.45f, pulso);
-            GUI.Label(new Rect(0, H * 0.80f, W, dica.fontSize + 8), "ESPACO  —  ENTRAR EM OPERAÇÃO", dica);
+            GUI.Label(new Rect(0, H * 0.80f, W, dica.fontSize + 8), "ESPAÇO  —  ENTRAR EM OPERAÇÃO", dica);
 
             GUI.color = new Color(1f, 1f, 1f, 0.55f);
             GUI.Label(new Rect(0, H * 0.86f, W, H * 0.03f), "CLIQUE PARA COMEÇAR  •  ESC PARA SAIR", corpo);
