@@ -17,6 +17,7 @@ namespace Justiceiro
         Texture2D _px, _circulo;
         GUIStyle _num, _numAm, _txt, _txtP, _titulo, _meio;
         bool _pronto;
+        bool _operadorMedido;
 
         static readonly Color CorVermelho = new Color(0.85f, 0.16f, 0.12f);
         static readonly Color CorVida = new Color(0.25f, 0.95f, 0.45f);
@@ -109,7 +110,15 @@ namespace Justiceiro
 
             // ---------------- identificação
             Rotulo(new Rect(14, 10, 200, 20), "JUSTICEIRO", _txt, CorVermelho);
-            Rotulo(new Rect(15, 30, 220, 16), "OPERADOR BOPE — MORRO DA MANGUEIRA", _txtP, new Color(1f, 1f, 1f, 0.55f));
+            string operador = "OPERADOR BOPE — MORRO DA MANGUEIRA";
+            var tamOperador = _txtP.CalcSize(new GUIContent(operador));
+            Rotulo(new Rect(15, 30, tamOperador.x + 10f, 16), operador, _txtP, new Color(1f, 1f, 1f, 0.55f));
+            if (!_operadorMedido)
+            {
+                _operadorMedido = true;
+                Debug.Log($"JUSTICEIRO HUD id texto={tamOperador.x:0} caixa={tamOperador.x + 10f:0} antes=220 " +
+                          $"cabia_em_220={(tamOperador.x <= 220f ? "sim" : "nao")}");
+            }
             if (gm != null && gm.temChaveVermelha)
             {
                 Caixa(new Rect(14, 54, 14, 18), new Color(1f, 0.15f, 0.15f, 0.95f));
