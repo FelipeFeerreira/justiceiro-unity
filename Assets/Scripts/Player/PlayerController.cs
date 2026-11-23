@@ -61,6 +61,7 @@ namespace Justiceiro
             cc = GetComponent<CharacterController>();
             dashCargas = dashCargasMax;
             pulosRestantes = pulosMax;
+            sensibilidade = Ajustes.Sensibilidade;
             if (cam != null)
             {
                 var c = cam.GetComponent<Camera>();

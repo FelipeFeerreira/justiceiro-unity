@@ -44,7 +44,7 @@ namespace Justiceiro
             if (c == null) return;
             var f = Fonte2D;
             f.pitch = pitch;
-            f.PlayOneShot(c, vol);
+            f.PlayOneShot(c, vol * Ajustes.Volume);
         }
 
         public static void TocarEm(string nome, Vector3 pos, float vol = 1f, float pitch = 1f, float alcance = 45f)
@@ -55,7 +55,7 @@ namespace Justiceiro
             go.transform.position = pos;
             var src = go.AddComponent<AudioSource>();
             src.clip = c;
-            src.volume = vol;
+            src.volume = vol * Ajustes.Volume;
             src.pitch = pitch;
             src.spatialBlend = 1f;
             src.rolloffMode = AudioRolloffMode.Linear;
